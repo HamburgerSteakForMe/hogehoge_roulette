@@ -2,7 +2,7 @@ name: Build and Deploy Godot 4.4 Web to GitHub Pages
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "feat/dopamine-slot-mvp"]
   workflow_dispatch:
 
 permissions:
