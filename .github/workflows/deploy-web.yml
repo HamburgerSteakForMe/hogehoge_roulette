@@ -47,10 +47,20 @@ jobs:
           rm -rf "${TEMPLATES_TPZ}" /tmp/templates_extract
 
       - name: Import project assets & Export Web build
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/xdg_data
         run: |
+          mkdir -p "${XDG_DATA_HOME}/godot/export_templates/${GODOT_VERSION}.${GODOT_RELEASE}"
+          cp -r "${HOME}/.local/share/godot/export_templates/${GODOT_VERSION}.${GODOT_RELEASE}/"* \
+            "${XDG_DATA_HOME}/godot/export_templates/${GODOT_VERSION}.${GODOT_RELEASE}/"
           mkdir -p build/web
-          /tmp/godot --headless --path . --import --quit || true
-          /tmp/godot --headless --path . --export-release "Web" "$(pwd)/build/web/index.html"
+          /tmp/godot --headless --path . --import --quit > /tmp/godot_import.log 2>&1 || true
+          if ! /tmp/godot --headless --path . --export-release "Web" "$(pwd)/build/web/index.html" > /tmp/godot_export.log 2>&1; then
+            ERR_MSG=$(tail -n 30 /tmp/godot_export.log | tr '\n' ' ')
+            echo "::error title=Godot Export Failed::${ERR_MSG}"
+            cat /tmp/godot_export.log
+            exit 1
+          fi
           ls -lh build/web/
 
       - name: Setup Pages
