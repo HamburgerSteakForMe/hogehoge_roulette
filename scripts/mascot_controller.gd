@@ -122,6 +122,8 @@ func setup(font: Font, blanc_pos: Vector2, noir_pos: Vector2) -> void:
 
 	_blanc_sprite = Sprite2D.new()
 	_blanc_sprite.texture = _blanc_tex["neutral"]
+	_blanc_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_blanc_sprite.scale = Vector2(0.26, 0.26)
 	_blanc_sprite.centered = true
 	_blanc_sprite.position = blanc_pos
 	_blanc_sprite.z_index = 15
@@ -129,6 +131,8 @@ func setup(font: Font, blanc_pos: Vector2, noir_pos: Vector2) -> void:
 
 	_noir_sprite = Sprite2D.new()
 	_noir_sprite.texture = _noir_tex["neutral"]
+	_noir_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_noir_sprite.scale = Vector2(0.26, 0.26)
 	_noir_sprite.centered = true
 	_noir_sprite.position = noir_pos
 	_noir_sprite.z_index = 15
