@@ -20,13 +20,13 @@ const WINDOW_Y: float = 48.0
 const WINDOW_H: float = 114.0
 
 var _sym_textures: Array[Texture2D] = []
-var _reel_cells: Array[Array] = [] # [reel][4 TextureRects]
+var _reel_cells: Array = [] # [reel][4 TextureRects]
 var _reel_offsets: PackedFloat32Array = PackedFloat32Array([0.0, 0.0, 0.0])
 var _reel_spinning: PackedByteArray = PackedByteArray([0, 0, 0])
 var _reel_stop_timers: PackedFloat32Array = PackedFloat32Array([0.0, 0.0, 0.0])
 var _reel_bounce: PackedFloat32Array = PackedFloat32Array([0.0, 0.0, 0.0])
 
-var _target_grid: Array[Array] = [[0, 6, 1], [2, 6, 3], [4, 6, 5]]
+var _target_grid: Array = [[0, 6, 1], [2, 6, 3], [4, 6, 5]]
 var _is_spinning: bool = false
 var _is_reach_spin: bool = false
 var _puchun_pending: bool = false

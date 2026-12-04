@@ -28,7 +28,7 @@ const SYMBOL_INFO: Array[Dictionary] = [
 ]
 
 # 5 paylines: each entry holds row indices [col0_row, col1_row, col2_row] (0=top, 1=mid, 2=bot)
-const PAYLINES: Array[Array] = [
+const PAYLINES: Array = [
 	[1, 1, 1], # Line 0: Center horizontal (always unlocked)
 	[0, 0, 0], # Line 1: Top horizontal (unlocked at lines >= 3)
 	[2, 2, 2], # Line 2: Bottom horizontal (unlocked at lines >= 3)
@@ -76,9 +76,9 @@ static func roll_symbol(weights: PackedFloat32Array) -> int:
 	return SymbolId.CHERRY
 
 ## Generates a 3-column x 3-row grid: grid[col][row]
-static func roll_grid(gs: Node) -> Array[Array]:
+static func roll_grid(gs: Node) -> Array:
 	var weights: PackedFloat32Array = build_weights(gs)
-	var grid: Array[Array] = []
+	var grid: Array = []
 	for col in range(3):
 		var column: Array[int] = [
 			roll_symbol(weights),
@@ -97,7 +97,7 @@ static func roll_grid(gs: Node) -> Array[Array]:
 	return grid
 
 ## Checks if reel 0 and reel 1 form a high-value reach on any active payline.
-static func is_reach(grid: Array[Array], active_lines: int) -> bool:
+static func is_reach(grid: Array, active_lines: int) -> bool:
 	var count: int = mini(active_lines, PAYLINES.size())
 	for i in range(count):
 		var line: Array = PAYLINES[i]
@@ -110,7 +110,7 @@ static func is_reach(grid: Array[Array], active_lines: int) -> bool:
 	return false
 
 ## Evaluates all active paylines and returns a detailed result dictionary.
-static func evaluate(grid: Array[Array], gs: Node) -> Dictionary:
+static func evaluate(grid: Array, gs: Node) -> Dictionary:
 	var active_lines: int = gs.get_active_lines()
 	var count: int = mini(active_lines, PAYLINES.size())
 	var total_base: float = 0.0

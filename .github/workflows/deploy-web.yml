@@ -49,8 +49,8 @@ jobs:
       - name: Import project assets & Export Web build
         run: |
           mkdir -p build/web
-          /tmp/godot --headless --path . --import || true
-          /tmp/godot --headless --path . --export-release "Web" build/web/index.html
+          /tmp/godot --headless --path . --import --quit || true
+          /tmp/godot --headless --path . --export-release "Web" "$(pwd)/build/web/index.html"
           ls -lh build/web/
 
       - name: Setup Pages

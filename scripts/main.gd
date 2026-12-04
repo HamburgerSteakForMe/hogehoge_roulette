@@ -256,7 +256,7 @@ func _build_shop_ui() -> void:
 	title.add_theme_color_override("font_color", Color(0.25, 0.95, 1.0))
 	shop_panel.add_child(title)
 
-	var tabs: Array[Array] = [
+	var tabs: Array = [
 		["machine", "マシン", Color(0.0, 0.9, 1.0)],
 		["reel", "リール", Color(1.0, 0.35, 0.85)],
 		["system", "システム", Color(1.0, 0.85, 0.2)],
